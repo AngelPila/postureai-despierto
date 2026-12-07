@@ -1,0 +1,14 @@
+# Visita el back de PostureAI cada 10 minutos para que Render (plan gratis) no lo apague.
+# Render apaga el servicio tras 15 min sin visitas; despertarlo tarda ~1 min.
+name: Despertar PostureAI
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+jobs:
+  visitar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Visitar /api/salud
+        run: curl -fsS --retry 4 --retry-delay 15 --max-time 90 "${{ vars.URL_SALUD || 'https://postureai-api.onrender.com/api/salud' }}"
